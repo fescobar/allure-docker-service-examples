@@ -4,6 +4,7 @@ services:
     environment:
       CHECK_RESULTS_EVERY_SECONDS: 1
       KEEP_HISTORY: 1
+      CORS_ALLOWED_ORIGINS: "http://localhost:5252"
     ports:
       - "5050:5050"
     volumes:

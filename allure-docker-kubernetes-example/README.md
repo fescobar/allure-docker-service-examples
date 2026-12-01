@@ -74,6 +74,13 @@ URL_PREFIX: "/allure-api"
 ```
 Note: If you enable the security is necessary to use it together with `TLS` otherwise the credentials could be exposed and your security could be vulnerable.
 
+Note: In this example, both `/allure-api` and `/allure-ui` are served behind the same Ingress host (`https://my-domain.com`), so they share the same origin and work without extra CORS configuration. If you host the UI on a **different origin** (different domain, subdomain, scheme, or port — e.g., `https://allure-ui.my-domain.com` calling `https://allure-api.my-domain.com`), `allure-docker-service` blocks cross-origin browser requests by default. To allow it, add `CORS_ALLOWED_ORIGINS` (comma-separated for multiple origins) to [allure-config-map.yml](allure-config-map.yml) (and set `JWT_COOKIE_SAMESITE: "None"` with `TLS: "1"` if the UI and API are on completely different sites and `SECURITY_ENABLED` is `1`):
+```yaml
+data:
+  ...
+  CORS_ALLOWED_ORIGINS: "https://allure-ui.my-domain.com"
+```
+
 - Create a config map for API
 ```sh
 kubectl create -f allure-config-map.yml
