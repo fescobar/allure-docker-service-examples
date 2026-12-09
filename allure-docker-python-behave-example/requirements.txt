@@ -1,1 +1,1 @@
-allure-behave==2.15.0
+allure-behave==2.16.2
